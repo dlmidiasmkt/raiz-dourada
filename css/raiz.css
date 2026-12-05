@@ -1,0 +1,142 @@
+/* Raiz Dourada: camada própria sobre o base.css (padrão das páginas das cestas, tema claro).
+   Cores da marca: magenta da logo (Raiz Dourada) + verde-azulado (Floricultura). */
+:root { --marca: #F7C4DA; --marca-esc: #C2187A; --marca-claro: #FDEEF5; --teal: #127A72; --wa: #1EA952; --wa-esc: #11793A; }
+.tema-claro .fita { border-color: #f6d6e4; }
+.tema-claro .cartao { border-color: #f6d6e4; box-shadow: 0 18px 40px -28px rgba(150,30,90,.35); }
+
+/* logo real no topo e no rodapé */
+.logo-img { display: block; height: 46px; width: auto; }
+.rodape .logo-img { height: 56px; }
+
+/* ---------- botão do WhatsApp (verde, logo oficial) ---------- */
+.btn-wa { background: var(--wa); color: #fff; box-shadow: 0 4px 0 var(--wa-esc), 0 18px 40px -18px var(--wa-esc); }
+.btn-wa:hover { background: #1b9a4b; }
+.btn-wa:active { box-shadow: 0 2px 0 var(--wa-esc); }
+.btn-wa .ico-wa { width: 26px; height: 26px; flex: none; fill: #fff; }
+.btn-sm.btn-wa .ico-wa { width: 20px; height: 20px; }
+.btn-wa.btn-sm { box-shadow: 0 3px 0 var(--wa-esc); }
+.btn-g.btn-wa::after { background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); }
+
+/* ---------- herói: três fotos no mesmo formato + celular com a conversa ---------- */
+.cena .ft { position: absolute; border-radius: 18px; overflow: hidden; background: #fff; padding: 8px; box-shadow: 0 30px 60px -22px rgba(120,20,70,.45), 0 0 0 1px rgba(23,22,27,.05); }
+.cena .ft img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
+.ft-1 { width: 270px; left: 8%; top: 20px; transform: rotate(-5deg); z-index: 3; }
+.ft-2 { width: 240px; left: 44%; top: 0; transform: rotate(5deg); z-index: 2; }
+.ft-3 { width: 220px; left: 26%; top: 250px; transform: rotate(-1.5deg); z-index: 1; }
+@media (prefers-reduced-motion: no-preference) { .cena .ft-1 { animation: flutua 6s ease-in-out infinite; } }
+.cel .chat { height: 330px; overflow: hidden; background: #E9EFEA; display: flex; flex-direction: column; font-size: 11.5px; line-height: 1.35; }
+.chat-topo { background: #075E54; color: #fff; padding: 9px 10px; display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 11px; }
+.chat-topo i { width: 22px; height: 22px; border-radius: 50%; background: #fff; display: grid; place-items: center; overflow: hidden; }
+.chat-topo i img { width: 90%; }
+.chat-corpo { padding: 9px 8px; display: flex; flex-direction: column; gap: 6px; }
+.chat-corpo p { margin: 0; max-width: 88%; padding: 6px 8px; border-radius: 8px; background: #fff; color: #111; box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.chat-corpo p.eu { align-self: flex-end; background: #D9FDD3; }
+.chat-corpo p img { border-radius: 6px; margin-bottom: 4px; aspect-ratio: 1; object-fit: cover; }
+.chat-corpo small { display: block; text-align: right; font-size: 9px; color: #777; }
+@media (prefers-reduced-motion: no-preference) { .chat-corpo p { animation: msg .5s ease both; } .chat-corpo p:nth-child(2) { animation-delay: .9s; } .chat-corpo p:nth-child(3) { animation-delay: 1.8s; } .chat-corpo p:nth-child(4) { animation-delay: 2.7s; } }
+@keyframes msg { from { opacity: 0; translate: 0 8px; } }
+
+/* ---------- catálogo: cartões iguais, foto quadrada, botão do WhatsApp em cada um ---------- */
+.catalogo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.produto { background: #fff; border-radius: 22px; padding: 12px 12px 18px; box-shadow: 0 22px 44px -30px rgba(120,20,70,.45), 0 0 0 1px #f6dbe7; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+.produto:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -28px rgba(120,20,70,.5), 0 0 0 1px var(--marca); }
+.produto img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
+.produto h3 { margin: 16px 6px 4px; font-size: 20px; }
+.produto p { margin: 0 6px 16px; color: var(--cinza); font-size: 15.5px; flex: 1; }
+.produto .btn { margin: 0 6px; padding: 13px 16px; font-size: 15.5px; }
+.secao-cab { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: end; }
+.secao-cab .lead { margin: 0; }
+
+/* ---------- casamentos: galeria uniforme ---------- */
+.galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+.galeria figure { margin: 0; }
+.galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; box-shadow: 0 20px 40px -28px rgba(120,20,70,.45); }
+.galeria figcaption { font-size: 14px; font-weight: 700; margin-top: 10px; }
+.cas-rodape { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: space-between; margin-top: 36px; }
+.cas-rodape p { margin: 0; max-width: 34em; }
+
+/* ---------- lembrete de datas ---------- */
+.lembrete { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.ficha { background: #fff; border-radius: 24px; padding: 28px; box-shadow: 0 30px 60px -36px rgba(120,20,70,.45), 0 0 0 1px #f6dbe7; margin-top: 26px; }
+.ficha .duas-c { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ficha label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.ficha input, .ficha select { width: 100%; font: 500 16px/1.2 "Plus Jakarta Sans", sans-serif; color: var(--tinta); background: #FBF5F8; border: 1.5px solid #f0d8e3; border-radius: 12px; padding: 13px 12px; margin-bottom: 14px; }
+.ficha input:focus, .ficha select:focus { outline: none; border-color: var(--marca-esc); background: #fff; }
+.contagem { display: flex; align-items: baseline; gap: 12px; margin: 4px 0 18px; }
+.contagem b { font-size: 56px; line-height: 1; letter-spacing: -.04em; color: var(--marca-esc); }
+.ficha .btn { width: 100%; }
+.ficha .nota { margin: 12px 0 0; }
+.celular { width: min(340px, 100%); margin-inline: auto; background: var(--tinta); border-radius: 40px; padding: 11px; box-shadow: 0 40px 80px -30px rgba(120,20,70,.55); transform: rotate(2deg); }
+.celular .chat { border-radius: 30px; height: auto; font-size: 15px; }
+.celular .chat-topo { padding: 14px 16px; font-size: 15px; }
+.celular .chat-topo i { width: 34px; height: 34px; }
+.celular .chat-corpo { padding: 16px 12px 20px; gap: 9px; min-height: 420px; }
+.celular .chat-corpo p { animation: none; }
+.celular .dia { align-self: center; background: #E1F2FB; color: #33525F; font-size: 12.5px; padding: 4px 12px; border-radius: 8px; }
+.celular .resp { align-self: flex-start; width: 88%; display: grid; gap: 6px; }
+.celular .resp span { background: #fff; color: #0B7A6E; text-align: center; font-weight: 700; padding: 9px; border-radius: 10px; font-size: 14px; }
+.celular .chat-corpo p.novo { animation: msg .5s ease both; }
+
+/* ---------- avaliações ---------- */
+.avals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+.aval { background: #fff; border-radius: 20px; padding: 26px; box-shadow: 0 18px 40px -28px rgba(120,20,70,.35), 0 0 0 1px #f6dbe7; display: flex; flex-direction: column; gap: 12px; }
+.estrelas { color: #F2B01E; letter-spacing: 2px; font-size: 18px; }
+.aval blockquote { margin: 0; font-size: 16px; color: #2c2a31; flex: 1; }
+.aval b { font-size: 15px; }
+.aval small { color: var(--cinza); font-weight: 600; }
+.google-linha { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 32px; }
+.nota-g { display: flex; align-items: center; gap: 12px; }
+.nota-g b { font-size: 48px; line-height: 1; letter-spacing: -.04em; }
+
+/* ---------- lojas ---------- */
+.lojas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+.loja { background: #fff; border-radius: 22px; padding: 26px; box-shadow: 0 22px 44px -30px rgba(120,20,70,.4), 0 0 0 1px #f6dbe7; display: flex; flex-direction: column; gap: 8px; }
+.loja .num { margin-bottom: 8px; }
+.loja h3 { margin: 0; font-size: 22px; }
+.loja p { margin: 0; color: #3d3a43; }
+.loja .hor { font-size: 14px; color: var(--cinza); }
+.loja .btn { margin-top: 14px; width: 100%; }
+.loja .mapa { font-size: 14.5px; font-weight: 700; color: var(--marca-esc); text-align: center; margin-top: 4px; }
+.loja-foto { margin-top: 22px; }
+.loja-foto img { width: 100%; aspect-ratio: 3 / 1.15; object-fit: cover; border-radius: 26px; }
+
+/* barra fixa (celular) e botão flutuante (computador) */
+.barra .btn { padding: 12px 16px; }
+.flutua { position: fixed; right: 22px; bottom: 22px; z-index: 39; width: 64px; height: 64px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 14px 30px -8px rgba(0,0,0,.35); transition: transform .2s ease; }
+.flutua:hover { transform: scale(1.06); }
+.flutua svg { width: 36px; height: 36px; fill: #fff; }
+
+@media (max-width: 960px) {
+  .catalogo, .avals, .lojas { grid-template-columns: repeat(2, 1fr); }
+  .lembrete, .secao-cab { grid-template-columns: 1fr; gap: 28px; }
+  .ft-1 { width: 220px; left: 4%; } .ft-2 { width: 200px; left: 46%; } .ft-3 { width: 180px; left: 22%; top: 210px; }
+  .flutua { display: none; }
+}
+@media (max-width: 640px) {
+  .catalogo { gap: 12px; }
+  .produto { padding: 8px 8px 14px; border-radius: 18px; }
+  .produto img { border-radius: 12px; }
+  .produto h3 { font-size: 16.5px; margin: 12px 4px 4px; }
+  .produto p { font-size: 14px; margin: 0 4px 12px; }
+  .produto .btn { margin: 0 2px; padding: 11px 8px; font-size: 14px; gap: .35em; }
+  .produto .btn .ico-wa { width: 18px; height: 18px; }
+  .galeria { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .avals, .lojas { grid-template-columns: 1fr; }
+  .ficha .duas-c { grid-template-columns: 1fr; gap: 0; }
+  .ficha { padding: 22px 18px; }
+  .ft-1 { width: 175px; left: 0; top: 10px; } .ft-2 { width: 160px; left: 44%; top: 0; } .ft-3 { display: none; }
+  .loja-foto img { aspect-ratio: 4 / 3; }
+  .logo-img { height: 38px; }
+  .celular { transform: none; }
+}
+
+/* correção: o base.css aplica altura fixa a toda div dentro do .cel */
+.cel .chat-topo, .cel .chat-corpo { height: auto; border-radius: 0; overflow: visible; }
+.cel .chat-topo { background: #075E54; }
+.cel .chat-corpo { background: transparent; }
+.cel .chat { border-radius: 22px; }
+/* barra fixa do celular numa linha só */
+.barra b { font-size: 16px; white-space: nowrap; }
+.barra small { white-space: nowrap; }
+@media (max-width: 380px) { .barra small { display: none; } }
+.celular .chat { background: #E9EFEA; display: flex; flex-direction: column; line-height: 1.4; overflow: hidden; }
