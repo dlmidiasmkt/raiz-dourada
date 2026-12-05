@@ -49,3 +49,32 @@
     (window.dataLayer = window.dataLayer || []).push({ event: 'cadastro_data', ocasiao: oc.value });
   });
 })();
+
+/* filtros, quantidade de rosas e monte o seu presente */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const setMsg = (a, m) => { a.dataset.msg = m; a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(m); };
+  $$('.filtros button').forEach(b => b.addEventListener('click', () => {
+    $$('.filtros button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    const f = b.dataset.f;
+    $$('.catalogo .produto').forEach(p => { p.hidden = !(f === 'todos' || (p.dataset.c || '').split(' ').includes(f)); if (!p.hidden) p.classList.add('ver'); });
+  }));
+  const pr = $('#pedirRosas');
+  $$('.tamanhos button').forEach(b => b.addEventListener('click', () => {
+    $$('.tamanhos button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    setMsg(pr, `Olá! Quero um buquê com ${b.dataset.q} rosas.`);
+  }));
+  $('#monteForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const base = ($('input[name="base"]:checked') || {}).value || 'presente';
+    const extras = $$('input[name="extra"]:checked').map(i => i.value);
+    const cartao = $('#cartao').value.trim();
+    let t = `Olá! Montei meu presente no site:\n• Base: ${base}`;
+    if (extras.length) t += `\n• Acrescentar: ${extras.join(', ')}`;
+    if (cartao) t += `\n• Cartão: "${cartao}"`;
+    t += '\nPode me passar o valor e o horário de entrega?';
+    window.open('https://wa.me/5511959962071?text=' + encodeURIComponent(t), '_blank', 'noopener');
+    (window.dataLayer = window.dataLayer || []).push({ event: 'monte_presente', base });
+  });
+})();

@@ -140,3 +140,34 @@
 .barra small { white-space: nowrap; }
 @media (max-width: 380px) { .barra small { display: none; } }
 .celular .chat { background: #E9EFEA; display: flex; flex-direction: column; line-height: 1.4; overflow: hidden; }
+
+/* filtros por ocasião */
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.filtros button { font: 700 15px/1 "Plus Jakarta Sans", sans-serif; padding: 11px 16px; border-radius: 999px; border: 1.5px solid #ecd2de; background: #fff; color: var(--tinta); cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+.filtros button:hover { border-color: var(--marca-esc); transform: translateY(-1px); }
+.filtros button[aria-pressed="true"] { background: var(--marca-esc); border-color: var(--marca-esc); color: #fff; }
+.produto[hidden] { display: none; }
+/* quantidade de rosas */
+.tamanhos { display: flex; gap: 8px; margin: -6px 6px 14px; }
+.tamanhos button { flex: 1; font: 800 15px/1 "Plus Jakarta Sans", sans-serif; padding: 10px 0; border-radius: 10px; border: 1.5px solid #ecd2de; background: #fff; color: var(--tinta); cursor: pointer; }
+.tamanhos button[aria-pressed="true"] { background: var(--marca-claro); border-color: var(--marca-esc); color: var(--marca-esc); }
+/* monte o seu presente */
+.monte { margin-top: 18px; }
+.monte-t { font-weight: 800; font-size: 15px; margin: 18px 0 10px; }
+.monte-t label { font: inherit; }
+.opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcoes label { cursor: pointer; }
+.opcoes input { position: absolute; opacity: 0; pointer-events: none; }
+.opcoes span { display: inline-block; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #ecd2de; background: #fff; font-weight: 700; font-size: 15px; transition: background .15s, border-color .15s; }
+.opcoes input:checked + span { background: var(--marca-claro); border-color: var(--marca-esc); color: var(--marca-esc); }
+.opcoes input:focus-visible + span { outline: 3px solid var(--marca-esc); outline-offset: 2px; }
+.monte #cartao { width: 100%; font: 500 16px/1.2 "Plus Jakarta Sans", sans-serif; background: #FBF5F8; border: 1.5px solid #f0d8e3; border-radius: 12px; padding: 13px 12px; margin-bottom: 18px; }
+.monte #cartao:focus { outline: none; border-color: var(--marca-esc); background: #fff; }
+.btn-s { color: var(--teal); }
+@media (max-width: 640px) { .filtros { gap: 8px; } .filtros button { font-size: 14px; padding: 10px 13px; } .tamanhos { margin: -4px 4px 12px; } .opcoes span { font-size: 14px; padding: 9px 12px; } }
+.opcoes label { position: relative; }
+@media (max-width: 960px) {
+  .catalogo .produto:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; column-gap: 14px; align-items: start; }
+  .catalogo .produto:last-child:nth-child(odd) img { grid-row: 1 / 4; }
+  .catalogo .produto:last-child:nth-child(odd) .btn { align-self: end; }
+}
