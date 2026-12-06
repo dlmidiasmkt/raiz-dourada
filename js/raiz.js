@@ -22,27 +22,27 @@
 
   // lembrete de datas
   const oc = $('#ocasiao'), qd = $('#quando'), ap = $('#apelido'), sn = $('#seunome');
-  const dias = $('#dias'), diasTxt = $('#diasTxt'), msg = $('#msgTexto'), diaMsg = $('#diaMsg'), balao = $('#balao');
+  const aviso = $('#avisoData'), dias = $('#dias'), diasTxt = $('#diasTxt'), msg = $('#msgTexto'), diaMsg = $('#diaMsg'), balao = $('#balao');
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const ddmm = d => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
   const ex = new Date(hoje); ex.setDate(ex.getDate() + 10); qd.value = iso(ex);
   const proxima = v => { if (!v) return null; const [, m, d] = v.split('-').map(Number); let a = new Date(hoje.getFullYear(), m - 1, d); if (a < hoje) a = new Date(hoje.getFullYear() + 1, m - 1, d); return a; };
-  const frase = () => { const o = oc.value, a = ap.value.trim(); if (o === 'Dia das Mães' || o === 'Dia dos Namorados') return o; if (o === 'aniversário' && a) return `o aniversário de ${a}`; if (a) return `o ${o} com ${a}`; return `o seu ${o}`; };
+  const frase = () => { const o = oc.value, a = ap.value.trim(); if (o === 'Dia das Mães' || o === 'Dia dos Namorados') return o; if (o === 'aniversário') return a ? `o aniversário de ${a}` : 'o aniversário de alguém especial'; if (o === 'outra data especial') return a ? `a data especial de ${a}` : 'a sua data especial'; if (a) return `o ${o} com ${a}`; return `o seu ${o}`; };
   function atualiza() {
-    const alvo = proxima(qd.value); if (!alvo) { dias.textContent = '—'; diasTxt.textContent = 'escolha o dia'; return; }
+    const alvo = proxima(qd.value); aviso.hidden = true; if (!alvo) { dias.textContent = '—'; diasTxt.textContent = 'escolha o dia'; return; }
     const n = Math.round((alvo - hoje) / 864e5), quem = sn.value.trim() || 'Lucas';
     dias.textContent = n === 0 ? 'Hoje' : n;
-    diasTxt.textContent = n === 0 ? 'é o grande dia' : `${n === 1 ? 'dia' : 'dias'} para ${frase()}`;
+    diasTxt.textContent = n === 0 ? `hoje é ${frase()}` : `${n === 1 ? 'dia' : 'dias'} para ${frase()}`;
     const av = Math.min(10, n);
     diaMsg.textContent = av <= 0 ? 'no dia' : `${av} ${av === 1 ? 'dia' : 'dias'} antes · ${ddmm(alvo)}`;
     const quando = av <= 0 ? 'Hoje é' : (av === 1 ? 'Amanhã é' : `Daqui a ${av} dias é`);
-    msg.textContent = `Oi, ${quem}! ${quando} ${frase()}. Quer que a gente prepare algo especial? Separamos umas ideias para você.`;
+    msg.textContent = `Oi, ${quem}! ${quando} ${frase()}. Quer que a gente prepare um presente? Separamos umas ideias para você.`;
     balao.classList.remove('novo'); void balao.offsetWidth; balao.classList.add('novo');
   }
   [oc, qd, ap, sn].forEach(el => el.addEventListener('input', atualiza)); atualiza();
   $('#ficha').addEventListener('submit', e => {
-    e.preventDefault(); const alvo = proxima(qd.value); if (!alvo) { qd.focus(); return; }
+    e.preventDefault(); const alvo = proxima(qd.value); if (!alvo) { aviso.hidden = false; qd.focus(); return; }
     const a = ap.value.trim(), q = sn.value.trim();
     const t = `Olá! ${q ? `Sou ${q} e q` : 'Q'}uero que vocês me lembrem pelo WhatsApp: ${oc.value}${a ? ` (${a})` : ''}, dia ${ddmm(alvo)}. Autorizo receber esse lembrete.`;
     window.open(`https://wa.me/${LOJA1}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
@@ -77,4 +77,12 @@
     window.open('https://wa.me/5511959962071?text=' + encodeURIComponent(t), '_blank', 'noopener');
     (window.dataLayer = window.dataLayer || []).push({ event: 'monte_presente', base });
   });
+})();
+
+/* vídeo: só baixa e toca quando chega perto da tela (sempre toca, mesmo com animações do sistema desligadas) */
+(() => {
+  const v = document.querySelector('video[data-src]'); if (!v) return;
+  const liga = () => { if (!v.src) { v.src = v.dataset.src; } v.play().catch(() => {}); };
+  if (!('IntersectionObserver' in window)) return liga();
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? liga() : v.pause()), { rootMargin: '200px 0px' }).observe(v);
 })();

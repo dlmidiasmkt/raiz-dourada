@@ -171,3 +171,66 @@
   .catalogo .produto:last-child:nth-child(odd) img { grid-row: 1 / 4; }
   .catalogo .produto:last-child:nth-child(odd) .btn { align-self: end; }
 }
+
+/* ================= v4: auditoria geral ================= */
+/* ponto final colado na palavra nos títulos (a Plus Jakarta 800 afasta o ponto) */
+.pt { margin-left: -.06em; }
+/* motion sempre visível: o Windows do usuário tem animações desligadas (regra da casa) */
+.btn-g::after { animation: reflexo 3.6s ease-in-out infinite; }
+.ponto { animation: pulsa 2s ease-in-out infinite; }
+.cena .ft-1 { animation: flutua 6s ease-in-out infinite; }
+.cel div img { animation: none !important; }
+.cel .chat-corpo p { animation: msg .5s ease both; }
+.cel .chat-corpo p:nth-child(2) { animation-delay: .9s; } .cel .chat-corpo p:nth-child(3) { animation-delay: 1.8s; } .cel .chat-corpo p:nth-child(4) { animation-delay: 2.7s; }
+.js .rv { opacity: 0; translate: 0 18px; transition: opacity .6s ease, translate .6s ease; }
+.js .rv.ver { opacity: 1; translate: 0 0; }
+/* acessibilidade: foco visível nos campos, horário do chat legível, toque de 44px */
+.ficha input:focus-visible, .ficha select:focus-visible, .monte #cartao:focus-visible { outline: 3px solid var(--marca-esc); outline-offset: 2px; }
+.chat-corpo small { color: #5a605c; }
+.tamanhos button { min-height: 44px; }
+.ficha input, .ficha select, .monte #cartao { font-weight: 400; }
+.aviso { margin: -6px 0 14px; color: var(--marca-esc); font-weight: 700; font-size: 14px; }
+/* vídeo: texto e botão ao lado no PC, sem ocupar a tela inteira */
+.video-sec { text-align: left; }
+.video-in { display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: center; }
+.video-sec .video-txt h2 { margin-inline: 0; }
+.video-txt .lead { margin-bottom: 28px; }
+.video-sec .video-moldura { width: auto; margin: 0 16px 16px 0; }
+.video-sec .video-moldura video { height: min(620px, 78vh); width: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+/* dúvidas: título e WhatsApp à esquerda, perguntas à direita */
+.duvidas { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+.duv-lado { position: sticky; top: 96px; }
+.duv-lado p { color: #3d3a43; margin-bottom: 22px; }
+/* rodapé com as 3 lojas */
+.rod-lojas { list-style: none; padding: 0; margin: 22px 0 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); gap: 18px; }
+.rod-lojas b { display: block; color: var(--tinta); font-size: 14px; margin-bottom: 2px; }
+.rod-lojas a { color: var(--marca-esc); font-weight: 700; text-decoration: none; }
+@media (max-width: 960px) {
+  .video-in, .duvidas { grid-template-columns: 1fr; gap: 32px; }
+  .video-sec .video-moldura { justify-self: center; }
+  .video-sec .video-moldura video { height: min(560px, 68vh); }
+  .duv-lado { position: static; }
+}
+@media (max-width: 640px) {
+  /* avaliações viram carrossel com o próximo cartão aparecendo (menos rolagem no celular) */
+  .avals { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -16px; padding: 4px 16px 18px; scrollbar-width: none; }
+  .avals::-webkit-scrollbar { display: none; }
+  .aval { flex: 0 0 84%; scroll-snap-align: center; }
+  .aval.rv { opacity: 1; translate: none; }
+  .rod-lojas { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 520px) {
+  /* as 3 etiquetas do passo a passo, em escada à esquerda (antes sumia a 2) */
+  .e1 { top: 250px; left: 0; } .e2 { display: flex; top: 294px; left: 0; bottom: auto; } .e3 { top: 338px; bottom: auto; left: 0; right: auto; }
+}
+@media (max-width: 400px) {
+  .catalogo .produto:last-child:nth-child(odd) { grid-template-columns: 44% 1fr; }
+}
+@media (max-width: 400px) {
+  .topo-in { gap: 10px; }
+  .topo .btn { white-space: nowrap; font-size: 13px; padding: 9px 10px; gap: .35em; }
+  .topo .btn .ico-wa { width: 18px; height: 18px; }
+  .topo .logo-img { height: 34px; }
+  .etiqueta { font-size: 12px; padding: 6px 10px 6px 6px; gap: 6px; }
+  .etiqueta em { width: 20px; height: 20px; font-size: 11.5px; }
+}
