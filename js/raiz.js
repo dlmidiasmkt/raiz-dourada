@@ -141,7 +141,7 @@
     ['#presentes', 'peonia',   'd', 'top:6%',     330, -10],
     ['#monte',     'lirio',    'e', 'bottom:-8%', 210,  10],
     ['#casamentos','cha',      'd', 'top:18%',    300,   8],
-    ['#avaliacoes','gallica',  'e', 'top:4%',     300, -12],
+    ['#avaliacoes','rosa-a',    'e', 'top:4%',     300, -12],
     ['#como',      'turbante', 'd', 'bottom:-4%', 330,  14],
     ['#video',     'tulipa',   'e', 'top:12%',    230,  -8],
     ['#lembrete',  'pink',     'd', 'top:8%',     300, -14],

@@ -274,3 +274,14 @@ main>section,main>aside,body>section,body>aside,.rodape{position:relative}
   .fl-e{left:calc(var(--w) * -.2)}
   .fl-d{right:calc(var(--w) * -.2)}
 }
+
+/* v8: herói com ênfase em rosas e lírios */
+.heroi-flores .fl{opacity:.4}
+.fl-a{width:min(440px,32vw);right:-60px;top:-50px;--r:-12deg}
+.fl-c{width:min(200px,14vw);right:-30px;bottom:-330px;--r:10deg;--sx:-1;opacity:.36!important}
+.fl-b{opacity:.34!important}
+@media (max-width:960px){
+  .heroi-flores .fl{opacity:.22}
+  .fl-a{width:240px;right:-60px;top:-30px}
+  .fl-c{display:none}
+}
