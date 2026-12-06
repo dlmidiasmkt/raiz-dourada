@@ -234,3 +234,11 @@
   .etiqueta { font-size: 12px; padding: 6px 10px 6px 6px; gap: 6px; }
   .etiqueta em { width: 20px; height: 20px; font-size: 11.5px; }
 }
+
+/* v5: transição leve entre seções + rolagem suave */
+html{scroll-behavior:auto}
+.gancho{border-block:0}
+main>section,main>aside,body>section,body>aside,.rodape{position:relative}
+.emenda{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:0}
+.emenda+*,section>.caixa,aside>.caixa{position:relative;z-index:1}
+.gancho-p{text-wrap:balance}

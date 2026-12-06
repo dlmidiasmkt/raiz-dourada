@@ -86,3 +86,50 @@
   if (!('IntersectionObserver' in window)) return liga();
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? liga() : v.pause()), { rootMargin: '200px 0px' }).observe(v);
 })();
+
+/* v5: emenda em degradê entre seções (cor da seção anterior desmancha na próxima) */
+(() => {
+  const blocos = [...document.querySelectorAll('section, aside.gancho, footer.rodape')].filter(b => !b.parentElement.closest('section, aside, footer'));
+  const solida = el => { const c = getComputedStyle(el).backgroundColor, n = (c.match(/[\d.]+/g) || []).map(Number); return n.length >= 3 && (n.length < 4 || n[3] > 0.9) ? c : null; };
+  for (let i = 1; i < blocos.length; i++) {
+    const ant = solida(blocos[i - 1]), atual = blocos[i];
+    if (!ant || ant === solida(atual)) continue;
+    const pad = parseFloat(getComputedStyle(atual).paddingTop) || 0;
+    const alt = Math.round(Math.min(90, Math.max(28, pad * .85)));
+    const e = document.createElement('div');
+    e.className = 'emenda'; e.setAttribute('aria-hidden', 'true');
+    e.style.height = alt + 'px';
+    e.style.background = `linear-gradient(${ant}, transparent)`;
+    atual.prepend(e);
+  }
+})();
+
+/* v5: rolagem suave com inércia (roda do mouse e links internos), independente das animações do sistema */
+(() => {
+  if (!matchMedia('(pointer: fine)').matches) return;
+  let alvo = scrollY, atual = scrollY, rodando = false, t0 = 0;
+  const max = () => document.documentElement.scrollHeight - innerHeight;
+  const passo = t => {
+    const dt = Math.min(64, t - (t0 || t)); t0 = t;
+    atual += (alvo - atual) * (1 - Math.pow(0.9, dt / 16.67));
+    if (Math.abs(alvo - atual) < 0.5) { atual = alvo; rodando = false; t0 = 0; }
+    window.scrollTo(0, atual);
+    if (rodando) requestAnimationFrame(passo);
+  };
+  const vai = y => { alvo = Math.max(0, Math.min(max(), y)); if (!rodando) { atual = scrollY; rodando = true; requestAnimationFrame(passo); } };
+  const rolavel = el => { if (!(el instanceof Element)) return false; for (; el && el !== document.body; el = el.parentElement) { const s = getComputedStyle(el); if (/(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight) return true; } return false; };
+  addEventListener('wheel', ev => {
+    if (ev.ctrlKey || ev.defaultPrevented || Math.abs(ev.deltaX) > Math.abs(ev.deltaY) || rolavel(ev.target)) return;
+    ev.preventDefault();
+    const d = ev.deltaMode === 1 ? ev.deltaY * 40 : ev.deltaMode === 2 ? ev.deltaY * innerHeight : ev.deltaY;
+    vai((rodando ? alvo : scrollY) + d);
+  }, { passive: false });
+  addEventListener('scroll', () => { if (!rodando) { alvo = atual = scrollY; } }, { passive: true });
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href').length < 2) return;
+    const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+    ev.preventDefault();
+    vai(el.getBoundingClientRect().top + scrollY - 70);
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+})();
