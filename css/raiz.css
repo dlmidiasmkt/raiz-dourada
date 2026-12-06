@@ -242,3 +242,23 @@ main>section,main>aside,body>section,body>aside,.rodape{position:relative}
 .emenda{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:0}
 .emenda+*,section>.caixa,aside>.caixa{position:relative;z-index:1}
 .gancho-p{text-wrap:balance}
+
+/* v6: aquarelas botânicas no fundo do herói (Redouté, 1817, domínio público) */
+.heroi{position:relative;isolation:isolate}
+.heroi::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(420px 300px at 6% 88%, rgba(247,196,218,.55), transparent 70%),
+  radial-gradient(360px 260px at 96% 8%, rgba(247,196,218,.6), transparent 70%),
+  radial-gradient(260px 200px at 18% 70%, rgba(194,24,122,.07), transparent 70%)}
+.heroi-flores{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.heroi-flores .fl{position:absolute;height:auto;opacity:.32;filter:saturate(1.15)}
+.fl-a{width:min(400px,30vw);right:-70px;top:-60px;transform:scaleX(-1) rotate(-14deg)}
+.fl-b{width:min(400px,29vw);left:-150px;bottom:-230px;transform:rotate(22deg)}
+.heroi-in{position:relative;z-index:1}
+.fl{animation:fl-balanca 9s ease-in-out infinite alternate}
+.fl-a{--r:-14deg;--sx:-1}.fl-b{--r:22deg;--sx:1}
+@keyframes fl-balanca{from{transform:scaleX(var(--sx)) rotate(var(--r))}to{transform:scaleX(var(--sx)) rotate(calc(var(--r) + 3deg)) translateY(6px)}}
+@media (max-width:960px){
+  .heroi-flores .fl{opacity:.17}
+  .fl-a{width:220px;right:-70px;top:-40px}
+  .fl-b{width:230px;left:-90px;bottom:auto;top:46%}
+}
