@@ -331,3 +331,17 @@ main>section,main>aside,body>section,body>aside,.rodape{position:relative}
 .heroi .cena{min-width:0;max-width:min(540px,100%)}
 .heroi .cena .ft{width:100%;min-width:0;align-self:start}
 @media (max-width:520px){.heroi .cena .ft-2,.heroi .cena .ft-3{aspect-ratio:auto;height:36vw}}
+
+/* v10: herói = mosaico só de flores (sem o chat) */
+.heroi .cena{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"r q" "c l";max-width:min(560px,100%)}
+.heroi .cena .ft-4{grid-area:q;aspect-ratio:4/5;animation:cena-flut 7s ease-in-out infinite alternate}
+.heroi .cena .ft-2,.heroi .cena .ft-3{aspect-ratio:4/3}
+.heroi .cena .e1{grid-area:r;align-self:end;justify-self:start;margin:0 0 14px 14px}
+.heroi .cena .e2{grid-area:q;align-self:end;justify-self:start;margin:0 0 14px 14px}
+.heroi .cena .e3{grid-area:l;align-self:end;justify-self:start;margin:0 0 14px 14px}
+@media (max-width:520px){
+  .heroi .cena{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .heroi .cena .ft-2,.heroi .cena .ft-3{height:auto;aspect-ratio:4/3}
+  .heroi .cena .e1,.heroi .cena .e2,.heroi .cena .e3{grid-area:auto;grid-column:1/-1;align-self:auto;justify-self:start;margin:0}
+  .heroi .cena .e1{margin-top:6px}
+}
