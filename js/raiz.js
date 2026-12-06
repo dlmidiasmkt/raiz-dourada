@@ -133,3 +133,30 @@
     history.replaceState(null, '', a.getAttribute('href'));
   });
 })();
+
+/* v7: aquarelas nas laterais ao longo da página (Redouté, domínio público) */
+(() => {
+  // seção, flor, lado, altura (topo/meio/base), largura em px no PC, giro
+  const mapa = [
+    ['#presentes', 'peonia',   'd', 'top:6%',     330, -10],
+    ['#monte',     'lirio',    'e', 'bottom:-8%', 210,  10],
+    ['#casamentos','cha',      'd', 'top:18%',    300,   8],
+    ['#avaliacoes','gallica',  'e', 'top:4%',     300, -12],
+    ['#como',      'turbante', 'd', 'bottom:-4%', 330,  14],
+    ['#video',     'tulipa',   'e', 'top:12%',    230,  -8],
+    ['#lembrete',  'pink',     'd', 'top:8%',     300, -14],
+    ['#lojas',     'rosa-a',   'e', 'bottom:-12%',290,  16],
+    ['#duvidas',   'lirio',    'd', 'top:22%',    200,  -6],
+    ['.final',     'rosa-b',   'e', 'top:-6%',    300, -18],
+  ];
+  mapa.forEach(([sel, flor, lado, pos, larg, giro]) => {
+    const sec = document.querySelector(sel); if (!sec) return;
+    const img = new Image();
+    img.src = `fotos/aquarela-${flor}.webp`; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.className = `fl fl-lat fl-${lado}`; img.setAttribute('aria-hidden', 'true');
+    const [k, v] = pos.split(':');
+    img.style.cssText = `${k}:${v};--w:${larg}px;--r:${giro}deg;--sx:${lado === 'd' ? -1 : 1}`;
+    sec.classList.add('com-flor');
+    sec.prepend(img);
+  });
+})();
