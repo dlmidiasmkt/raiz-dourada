@@ -345,3 +345,6 @@ main>section,main>aside,body>section,body>aside,.rodape{position:relative}
   .heroi .cena .e1,.heroi .cena .e2,.heroi .cena .e3{grid-area:auto;grid-column:1/-1;align-self:auto;justify-self:start;margin:0}
   .heroi .cena .e1{margin-top:6px}
 }
+
+/* v11: refino */
+.final{background:radial-gradient(760px 300px at 50% 115%, rgba(247,196,218,.7), transparent 70%), var(--marca-claro)}
